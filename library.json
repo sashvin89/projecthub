@@ -1,0 +1,381 @@
+[
+ {
+  "name": "Blinking LED",
+  "level": "Beginner",
+  "category": "LED",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano",
+   "Arduino Mega"
+  ],
+  "time": "15 min",
+  "description": "Blink an LED once a second.",
+  "parts": [
+   "1 x board (UNO or Nano) with USB cable",
+   "1 x 5 mm LED",
+   "1 x 220 ohm resistor",
+   "Jumper wires and 1 x breadboard"
+  ],
+  "wiring": [
+   [
+    "D8",
+    "220 ohm resistor, then LED long leg"
+   ],
+   [
+    "LED short leg",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Place LED and resistor",
+   "Connect D8 and GND",
+   "Upload code"
+  ],
+  "code": "void setup() { pinMode(8, OUTPUT); }\nvoid loop() {\n  digitalWrite(8, HIGH); delay(500);\n  digitalWrite(8, LOW); delay(500);\n}",
+  "testing": [
+   "LED blinks once a second."
+  ],
+  "troubleshooting": [
+   "No light: turn the LED around."
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "status": "AI generated",
+  "install": [
+   "Install Arduino IDE",
+   "Select your board and port",
+   "Paste the code and press Upload"
+  ],
+  "safety": [
+   "Disconnect USB while wiring",
+   "Never connect these circuits to mains electricity",
+   "Check for shorts before powering"
+  ]
+ },
+ {
+  "name": "Button Buzzer",
+  "level": "Beginner",
+  "category": "Buzzers",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "20 min",
+  "description": "A buzzer sounds while you hold a button.",
+  "parts": [
+   "1 x board (UNO or Nano) with USB cable",
+   "1 x push button",
+   "1 x passive buzzer, 5 V",
+   "Jumper wires and 1 x breadboard"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button leg 1"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ],
+   [
+    "D9",
+    "Buzzer +"
+   ],
+   [
+    "Buzzer -",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Fit button across the breadboard gap",
+   "Wire button and buzzer",
+   "Upload code"
+  ],
+  "code": "void setup() { pinMode(2, INPUT_PULLUP); }\nvoid loop() {\n  if (digitalRead(2) == LOW) tone(9, 1000);\n  else noTone(9);\n}",
+  "testing": [
+   "Press the button and listen."
+  ],
+  "troubleshooting": [
+   "Always sounding: use diagonal button legs."
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "status": "AI generated",
+  "install": [
+   "Install Arduino IDE",
+   "Select your board and port",
+   "Paste the code and press Upload"
+  ],
+  "safety": [
+   "Disconnect USB while wiring",
+   "Never connect these circuits to mains electricity",
+   "Check for shorts before powering"
+  ]
+ },
+ {
+  "name": "Distance Alarm",
+  "level": "Beginner",
+  "category": "Sensors",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30 min",
+  "description": "Beeps when an object is closer than 20 cm.",
+  "parts": [
+   "1 x board (UNO or Nano) with USB cable",
+   "1 x HC-SR04 ultrasonic sensor, 5 V",
+   "1 x passive buzzer, 5 V",
+   "Jumper wires and 1 x breadboard"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "HC-SR04 VCC"
+   ],
+   [
+    "GND",
+    "HC-SR04 GND"
+   ],
+   [
+    "D10",
+    "TRIG"
+   ],
+   [
+    "D11",
+    "ECHO"
+   ],
+   [
+    "D9",
+    "Buzzer +"
+   ],
+   [
+    "GND",
+    "Buzzer -"
+   ]
+  ],
+  "steps": [
+   "Mount the sensor facing outward",
+   "Wire sensor and buzzer",
+   "Upload code"
+  ],
+  "code": "void setup() { pinMode(10, OUTPUT); pinMode(11, INPUT); }\nvoid loop() {\n  digitalWrite(10, LOW); delayMicroseconds(2);\n  digitalWrite(10, HIGH); delayMicroseconds(10);\n  digitalWrite(10, LOW);\n  long cm = pulseIn(11, HIGH, 30000) / 58;\n  if (cm > 0 && cm < 20) tone(9, 1500, 80);\n  delay(150);\n}",
+  "testing": [
+   "Move your hand towards the sensor."
+  ],
+  "troubleshooting": [
+   "No beeps: check TRIG and ECHO are not swapped."
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "status": "AI generated",
+  "install": [
+   "Install Arduino IDE",
+   "Select your board and port",
+   "Paste the code and press Upload"
+  ],
+  "safety": [
+   "Disconnect USB while wiring",
+   "Never connect these circuits to mains electricity",
+   "Check for shorts before powering"
+  ]
+ },
+ {
+  "name": "Smart Dustbin",
+  "level": "Intermediate",
+  "category": "Automation",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "1-2 hours",
+  "description": "A lid opens when your hand comes near.",
+  "parts": [
+   "1 x board (UNO or Nano) with USB cable",
+   "1 x HC-SR04 sensor",
+   "1 x SG90 servo",
+   "1 x 5 V 1 A supply for the servo",
+   "1 x small bin with light lid",
+   "Jumper wires and 1 x breadboard"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "HC-SR04 VCC"
+   ],
+   [
+    "D10",
+    "TRIG"
+   ],
+   [
+    "D11",
+    "ECHO"
+   ],
+   [
+    "D6",
+    "Servo signal"
+   ],
+   [
+    "External 5 V +",
+    "Servo red"
+   ],
+   [
+    "External GND",
+    "Servo brown and board GND"
+   ],
+   [
+    "Board GND",
+    "HC-SR04 GND"
+   ]
+  ],
+  "steps": [
+   "Fix sensor to the front",
+   "Attach servo horn to the lid",
+   "Wire with common ground",
+   "Upload and adjust angles"
+  ],
+  "code": "#include <Servo.h>\nServo lid;\nvoid setup() {\n  pinMode(10, OUTPUT); pinMode(11, INPUT);\n  lid.attach(6); lid.write(0);\n}\nvoid loop() {\n  digitalWrite(10, LOW); delayMicroseconds(2);\n  digitalWrite(10, HIGH); delayMicroseconds(10);\n  digitalWrite(10, LOW);\n  long cm = pulseIn(11, HIGH, 30000) / 58;\n  if (cm > 0 && cm < 20) { lid.write(90); delay(3000); lid.write(0); }\n  delay(200);\n}",
+  "testing": [
+   "Lid opens, waits 3 seconds, closes."
+  ],
+  "troubleshooting": [
+   "Board resets: power the servo separately and join grounds."
+  ],
+  "libraries": [
+   "Servo (included with Arduino IDE)"
+  ],
+  "status": "AI generated",
+  "install": [
+   "Install Arduino IDE",
+   "Select your board and port",
+   "Paste the code and press Upload"
+  ],
+  "safety": [
+   "Disconnect USB while wiring",
+   "Never connect these circuits to mains electricity",
+   "Check for shorts before powering"
+  ]
+ },
+ {
+  "name": "Soil Moisture Monitor",
+  "level": "Intermediate",
+  "category": "Smart irrigation",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30 min",
+  "description": "An LED warns you when soil is dry.",
+  "parts": [
+   "1 x board (UNO or Nano) with USB cable",
+   "1 x capacitive soil moisture sensor",
+   "1 x LED",
+   "1 x 220 ohm resistor",
+   "Jumper wires and 1 x breadboard"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "Sensor VCC"
+   ],
+   [
+    "GND",
+    "Sensor GND"
+   ],
+   [
+    "A0",
+    "Sensor AOUT"
+   ],
+   [
+    "D8",
+    "Resistor, LED long leg"
+   ],
+   [
+    "GND",
+    "LED short leg"
+   ]
+  ],
+  "steps": [
+   "Wire sensor and LED",
+   "Upload and open Serial Monitor at 9600",
+   "Note dry and wet readings, set the limit between them"
+  ],
+  "code": "const int LIMIT = 500; // calibrate\nvoid setup() { Serial.begin(9600); pinMode(8, OUTPUT); }\nvoid loop() {\n  int v = analogRead(A0);\n  Serial.println(v);\n  digitalWrite(8, v > LIMIT ? HIGH : LOW);\n  delay(1000);\n}",
+  "testing": [
+   "LED on in dry soil, off in wet soil."
+  ],
+  "troubleshooting": [
+   "Wrong behaviour: recalibrate LIMIT."
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "status": "AI generated",
+  "install": [
+   "Install Arduino IDE",
+   "Select your board and port",
+   "Paste the code and press Upload"
+  ],
+  "safety": [
+   "Disconnect USB while wiring",
+   "Never connect these circuits to mains electricity",
+   "Check for shorts before powering"
+  ]
+ },
+ {
+  "name": "ESP32 Web LED",
+  "level": "Advanced",
+  "category": "IoT",
+  "boards": [
+   "ESP32"
+  ],
+  "time": "45 min",
+  "description": "Switch an LED from a web page on your Wi-Fi.",
+  "parts": [
+   "1 x ESP32 DevKit with USB cable",
+   "1 x LED",
+   "1 x 220 ohm resistor",
+   "Jumper wires and 1 x breadboard"
+  ],
+  "wiring": [
+   [
+    "GPIO 4",
+    "Resistor, LED long leg"
+   ],
+   [
+    "GND",
+    "LED short leg"
+   ]
+  ],
+  "steps": [
+   "Install the esp32 board package",
+   "Enter your Wi-Fi name and password",
+   "Upload, open Serial Monitor at 115200",
+   "Visit the printed address"
+  ],
+  "code": "#include <WiFi.h>\n#include <WebServer.h>\nWebServer server(80);\nvoid page() { server.send(200, \"text/html\", \"<a href=/on>On</a> <a href=/off>Off</a>\"); }\nvoid setup() {\n  Serial.begin(115200); pinMode(4, OUTPUT);\n  WiFi.begin(\"YOUR_WIFI\", \"YOUR_PASSWORD\");\n  while (WiFi.status() != WL_CONNECTED) delay(500);\n  Serial.println(WiFi.localIP());\n  server.on(\"/\", page);\n  server.on(\"/on\", [] { digitalWrite(4, HIGH); page(); });\n  server.on(\"/off\", [] { digitalWrite(4, LOW); page(); });\n  server.begin();\n}\nvoid loop() { server.handleClient(); }",
+  "testing": [
+   "On and Off links control the LED."
+  ],
+  "troubleshooting": [
+   "No address: use a 2.4 GHz network."
+  ],
+  "libraries": [
+   "WiFi and WebServer (included with esp32 package)"
+  ],
+  "status": "AI generated",
+  "install": [
+   "Install Arduino IDE",
+   "Select your board and port",
+   "Paste the code and press Upload"
+  ],
+  "safety": [
+   "Disconnect USB while wiring",
+   "Never connect these circuits to mains electricity",
+   "Check for shorts before powering"
+  ]
+ }
+]

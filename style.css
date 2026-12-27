@@ -1,0 +1,18 @@
+:root{--bg:#0a1030;--card:#ffffff0f;--line:#ffffff24;--text:#eef0ff;--mute:#aab2dd;--violet:#8b5cf6;--cyan:#22d3ee;--orange:#fb923c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 80% 0,#3b1d7a,transparent 45%),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 32px,var(--bg)}
+header,main,footer{max-width:1040px;margin:auto;padding:16px}header{display:flex;justify-content:space-between}
+h1,h2,h3,.logo{font-family:"Space Grotesk",system-ui;line-height:1.15}h1{font-size:clamp(2.2rem,7vw,4.2rem);max-width:13ch;margin:.4em 0}
+a{color:var(--cyan);text-decoration:none;margin-right:14px}.logo{color:var(--text);font-size:1.3rem}
+.hero{padding:40px 0;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--violet),var(--cyan),var(--orange)) 1}
+input[type=search],select,button,.btn{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+input[type=search]{width:min(100%,560px);margin:0 8px 8px 0}button,.btn{cursor:pointer;display:inline-block}.btn{background:var(--violet);border:0}
+option{background:var(--bg)}button[aria-pressed=true]{background:var(--orange);color:#0a1030}
+.filters,.actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--cyan);border-radius:14px;padding:16px;backdrop-filter:blur(10px);color:var(--text);margin:0;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}.Intermediate{border-top-color:var(--violet)}.Advanced{border-top-color:var(--orange)}
+small,footer{color:var(--mute)}pre{background:#050820;padding:14px;overflow:auto;border-radius:10px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff;color:#000}header,footer,.actions{display:none}pre{background:#fff;white-space:pre-wrap}}
