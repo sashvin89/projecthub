@@ -1,56 +1,5 @@
 [
  {
-  "name": "Breathing LED",
-  "level": "Beginner",
-  "category": "LED",
-  "boards": [
-   "Arduino UNO",
-   "Arduino Nano"
-  ],
-  "time": "30-60 min",
-  "description": "An LED fades in and out.",
-  "parts": [
-   "1 x Arduino UNO or Nano",
-   "1 x LED with 220 ohm resistor",
-   "Jumper wires, breadboard, USB cable"
-  ],
-  "wiring": [
-   [
-    "D9",
-    "Resistor, LED"
-   ],
-   [
-    "LED short leg",
-    "GND"
-   ]
-  ],
-  "steps": [
-   "Unplug USB and place the parts",
-   "Connect the wires in the diagram",
-   "Check for shorts, then plug in",
-   "Upload the code and test"
-  ],
-  "install": [
-   "Install Arduino IDE (add the esp32 board package for ESP32)",
-   "Select board and port, then Upload"
-  ],
-  "libraries": [
-   "None needed"
-  ],
-  "code": "void setup(){}\nvoid loop(){for(int v=0;v<=255;v++){analogWrite(9,v);delay(5);}for(int v=255;v>=0;v--){analogWrite(9,v);delay(5);}}",
-  "testing": [
-   "LED fades smoothly."
-  ],
-  "troubleshooting": [
-   "Check pin numbers, LED direction and shared GND"
-  ],
-  "safety": [
-   "Low voltage only, never mains",
-   "Unplug USB while wiring"
-  ],
-  "status": "AI generated"
- },
- {
   "name": "Reaction Timer",
   "level": "Intermediate",
   "category": "Games",
