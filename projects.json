@@ -1,0 +1,386 @@
+[
+ {
+  "name": "Traffic Light",
+  "level": "Beginner",
+  "category": "LED",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Red, yellow and green lights in sequence.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "3 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D10",
+    "Resistor, red LED"
+   ],
+   [
+    "D9",
+    "Resistor, yellow LED"
+   ],
+   [
+    "D8",
+    "Resistor, green LED"
+   ],
+   [
+    "LED short legs",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void light(int p,int ms){digitalWrite(p,HIGH);delay(ms);digitalWrite(p,LOW);}\nvoid setup(){for(int p=8;p<=10;p++)pinMode(p,OUTPUT);}\nvoid loop(){light(10,4000);light(8,4000);light(9,1500);}",
+  "testing": [
+   "Red, green, then yellow."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Automatic Night Light",
+  "level": "Beginner",
+  "category": "Sensors",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "An LED turns on in the dark.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x LDR",
+   "1 x 10k resistor",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "LDR leg 1"
+   ],
+   [
+    "LDR leg 2",
+    "A0"
+   ],
+   [
+    "A0",
+    "10k resistor to GND"
+   ],
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(8,OUTPUT);Serial.begin(9600);}\nvoid loop(){int v=analogRead(A0);Serial.println(v);digitalWrite(8,v<400);delay(200);}",
+  "testing": [
+   "Cover the LDR; adjust 400 if needed."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Servo Knob",
+  "level": "Intermediate",
+  "category": "Servo automation",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Turn a knob to move a servo.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x 10k potentiometer",
+   "1 x SG90 servo",
+   "1 x 5 V 1 A supply",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "Pot outer pin"
+   ],
+   [
+    "GND",
+    "Other outer pin"
+   ],
+   [
+    "A0",
+    "Pot middle pin"
+   ],
+   [
+    "D6",
+    "Servo signal"
+   ],
+   [
+    "Supply 5 V",
+    "Servo red"
+   ],
+   [
+    "Supply GND",
+    "Servo brown and board GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "Servo (built in)"
+  ],
+  "code": "#include <Servo.h>\nServo s;\nvoid setup(){s.attach(6);}\nvoid loop(){s.write(map(analogRead(A0),0,1023,0,180));delay(20);}",
+  "testing": [
+   "Servo follows the knob."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Bluetooth LED",
+  "level": "Intermediate",
+  "category": "Bluetooth",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Switch an LED from an Android phone.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x HC-05 module",
+   "1 x 1k and 1 x 2k resistor",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "HC-05 VCC"
+   ],
+   [
+    "GND",
+    "HC-05 GND"
+   ],
+   [
+    "HC-05 TXD",
+    "D2"
+   ],
+   [
+    "D3",
+    "1k resistor to HC-05 RXD"
+   ],
+   [
+    "HC-05 RXD",
+    "2k resistor to GND"
+   ],
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "SoftwareSerial (built in)"
+  ],
+  "code": "#include <SoftwareSerial.h>\nSoftwareSerial bt(2,3);\nvoid setup(){bt.begin(9600);pinMode(8,OUTPUT);}\nvoid loop(){if(bt.available()){char c=bt.read();if(c=='1')digitalWrite(8,HIGH);if(c=='0')digitalWrite(8,LOW);}}",
+  "testing": [
+   "Pair, then send 1 or 0 from a Bluetooth terminal app."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Mini Solar Tracker",
+  "level": "Advanced",
+  "category": "Solar tracking",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "A servo turns towards the brighter side.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "2 x LDR",
+   "2 x 10k resistor",
+   "1 x SG90 servo",
+   "1 x 5 V 1 A supply",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "Both LDRs"
+   ],
+   [
+    "Left LDR",
+    "A0 and 10k to GND"
+   ],
+   [
+    "Right LDR",
+    "A1 and 10k to GND"
+   ],
+   [
+    "D6",
+    "Servo signal"
+   ],
+   [
+    "Supply 5 V",
+    "Servo red"
+   ],
+   [
+    "Supply GND",
+    "Servo brown and board GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "Servo (built in)"
+  ],
+  "code": "#include <Servo.h>\nServo s;int a=90;\nvoid setup(){s.attach(6);s.write(a);}\nvoid loop(){int d=analogRead(A0)-analogRead(A1);if(d>40&&a<180)a++;if(d<-40&&a>0)a--;s.write(a);delay(30);}",
+  "testing": [
+   "Shine a torch on each side. If it turns away, swap A0 and A1."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "EEPROM Light Logger",
+  "level": "Advanced",
+  "category": "Data logging",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Saves a light reading every minute.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x LDR",
+   "1 x 10k resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "LDR leg 1"
+   ],
+   [
+    "LDR leg 2",
+    "A0"
+   ],
+   [
+    "A0",
+    "10k resistor to GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "EEPROM (built in)"
+  ],
+  "code": "#include <EEPROM.h>\nint i=0;\nvoid setup(){Serial.begin(9600);for(int k=0;k<100;k++)Serial.println(EEPROM.read(k));}\nvoid loop(){if(i<100){EEPROM.update(i++,analogRead(A0)/4);delay(60000);}}",
+  "testing": [
+   "Reopen Serial Monitor later to see saved values. A reset starts overwriting them."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ }
+]
