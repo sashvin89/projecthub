@@ -1,0 +1,860 @@
+[
+ {
+  "name": "Breathing LED",
+  "level": "Beginner",
+  "category": "LED",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "An LED fades in and out.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D9",
+    "Resistor, LED"
+   ],
+   [
+    "LED short leg",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){}\nvoid loop(){for(int v=0;v<=255;v++){analogWrite(9,v);delay(5);}for(int v=255;v>=0;v--){analogWrite(9,v);delay(5);}}",
+  "testing": [
+   "LED fades smoothly."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Reaction Timer",
+  "level": "Intermediate",
+  "category": "Games",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Press when the LED lights and see your time.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x push button",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ],
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(2,INPUT_PULLUP);pinMode(8,OUTPUT);Serial.begin(9600);randomSeed(analogRead(A0));}\nvoid loop(){delay(random(2000,5000));digitalWrite(8,HIGH);unsigned long t=millis();while(digitalRead(2)==HIGH){}Serial.println(millis()-t);digitalWrite(8,LOW);}",
+  "testing": [
+   "Times in ms appear in Serial Monitor."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "ESP32 Touch Lamp",
+  "level": "Intermediate",
+  "category": "ESP32",
+  "boards": [
+   "ESP32"
+  ],
+  "time": "30-60 min",
+  "description": "Touch a wire to light an LED.",
+  "parts": [
+   "1 x ESP32 DevKit",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "GPIO4",
+    "Loose touch wire"
+   ],
+   [
+    "GPIO16",
+    "Resistor, LED"
+   ],
+   [
+    "LED short leg",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(16,OUTPUT);Serial.begin(115200);}\nvoid loop(){int v=touchRead(4);Serial.println(v);digitalWrite(16,v<30);delay(100);}",
+  "testing": [
+   "Touch the wire. Adjust 30 from the readings."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "ESP32 Light Dashboard",
+  "level": "Advanced",
+  "category": "IoT",
+  "boards": [
+   "ESP32"
+  ],
+  "time": "30-60 min",
+  "description": "See light readings on a Wi-Fi web page.",
+  "parts": [
+   "1 x ESP32 DevKit",
+   "1 x LDR",
+   "1 x 10k resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "3V3",
+    "LDR leg 1"
+   ],
+   [
+    "LDR leg 2",
+    "GPIO34"
+   ],
+   [
+    "GPIO34",
+    "10k resistor to GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "WiFi, WebServer (esp32 package)"
+  ],
+  "code": "#include <WiFi.h>\n#include <WebServer.h>\nWebServer s(80);\nvoid setup(){Serial.begin(115200);WiFi.begin(\"YOUR_WIFI\",\"YOUR_PASSWORD\");while(WiFi.status()!=WL_CONNECTED)delay(500);Serial.println(WiFi.localIP());s.on(\"/\",[]{s.sendHeader(\"Refresh\",\"2\");s.send(200,\"text/plain\",String(analogRead(34)));});s.begin();}\nvoid loop(){s.handleClient();}",
+  "testing": [
+   "Open the printed address; cover the LDR."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Melody Doorbell",
+  "level": "Beginner",
+  "category": "Buzzers",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Press a button to play a chime.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x push button",
+   "1 x passive buzzer"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ],
+   [
+    "D9",
+    "Buzzer +"
+   ],
+   [
+    "Buzzer -",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(2,INPUT_PULLUP);}\nvoid loop(){if(!digitalRead(2)){tone(9,660);delay(300);tone(9,520);delay(500);noTone(9);}}",
+  "testing": [
+   "Press for a two-note chime."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Toggle Lamp",
+  "level": "Beginner",
+  "category": "LED",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "One press turns the LED on, the next off.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x push button",
+   "1 x LED with 220 ohm resistor"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ],
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "bool on,last=HIGH;\nvoid setup(){pinMode(2,INPUT_PULLUP);pinMode(8,OUTPUT);}\nvoid loop(){bool n=digitalRead(2);if(last&&!n){on=!on;digitalWrite(8,on);}last=n;delay(30);}",
+  "testing": [
+   "Each press toggles the light."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Electronic Dice",
+  "level": "Beginner",
+  "category": "Games",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Press to roll a number from 1 to 6.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x push button"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(2,INPUT_PULLUP);Serial.begin(9600);}\nvoid loop(){if(!digitalRead(2)){randomSeed(micros());Serial.println(random(1,7));delay(500);}}",
+  "testing": [
+   "Open Serial Monitor and press."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Room Thermometer",
+  "level": "Beginner",
+  "category": "Sensors",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Read temperature with an LM35.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x LM35 sensor"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "LM35 VCC (check the datasheet pinout)"
+   ],
+   [
+    "A0",
+    "LM35 OUT"
+   ],
+   [
+    "GND",
+    "LM35 GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){Serial.begin(9600);}\nvoid loop(){Serial.println(analogRead(A0)*500.0/1023);delay(1000);}",
+  "testing": [
+   "Shows degrees C. Unplug at once if the sensor gets hot."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Motion Alarm",
+  "level": "Intermediate",
+  "category": "Basic automation",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Beep when someone moves.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x HC-SR501 PIR sensor",
+   "1 x passive buzzer"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "PIR VCC"
+   ],
+   [
+    "GND",
+    "PIR GND"
+   ],
+   [
+    "D2",
+    "PIR OUT"
+   ],
+   [
+    "D9",
+    "Buzzer +"
+   ],
+   [
+    "Buzzer -",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(2,INPUT);}\nvoid loop(){if(digitalRead(2))tone(9,1200);else noTone(9);}",
+  "testing": [
+   "Wait 60 s, then wave your hand."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Saved Press Counter",
+  "level": "Intermediate",
+  "category": "Data logging",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Counts presses and remembers them.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x push button"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "EEPROM (built in)"
+  ],
+  "code": "#include <EEPROM.h>\nint n;bool last=HIGH;\nvoid setup(){pinMode(2,INPUT_PULLUP);Serial.begin(9600);EEPROM.get(0,n);if(n<0)n=0;Serial.println(n);}\nvoid loop(){bool b=digitalRead(2);if(last&&!b){n++;EEPROM.put(0,n);Serial.println(n);}last=b;delay(30);}",
+  "testing": [
+   "Unplug and replug; the count stays."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Digital Stopwatch",
+  "level": "Intermediate",
+  "category": "Keypad and buttons",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Start and stop timing with one button.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x push button"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "bool run,last=HIGH;unsigned long t;\nvoid setup(){pinMode(2,INPUT_PULLUP);Serial.begin(9600);}\nvoid loop(){bool b=digitalRead(2);if(last&&!b){run=!run;if(run)t=millis();else Serial.println((millis()-t)/1000.0);}last=b;delay(30);}",
+  "testing": [
+   "Press twice to see seconds."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Button Gate",
+  "level": "Intermediate",
+  "category": "Servo automation",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "A servo gate opens at a button press.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x push button",
+   "1 x SG90 servo",
+   "1 x 5 V 1 A supply"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ],
+   [
+    "D6",
+    "Servo signal"
+   ],
+   [
+    "Supply 5 V",
+    "Servo red"
+   ],
+   [
+    "Supply GND",
+    "Servo brown and board GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "Servo (built in)"
+  ],
+  "code": "#include <Servo.h>\nServo s;\nvoid setup(){pinMode(2,INPUT_PULLUP);s.attach(6);s.write(0);}\nvoid loop(){if(!digitalRead(2)){s.write(90);delay(3000);s.write(0);}}",
+  "testing": [
+   "Gate opens for 3 s."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Multitasking Lights",
+  "level": "Advanced",
+  "category": "Programming",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Two LEDs blink at different speeds without delay().",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "2 x LED with 220 ohm resistor"
+  ],
+  "wiring": [
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ],
+   [
+    "D9",
+    "Second resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "unsigned long a,b;\nvoid setup(){pinMode(8,OUTPUT);pinMode(9,OUTPUT);}\nvoid loop(){unsigned long t=millis();if(t-a>=300){a=t;digitalWrite(8,!digitalRead(8));}if(t-b>=1000){b=t;digitalWrite(9,!digitalRead(9));}}",
+  "testing": [
+   "The LEDs blink independently."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Serial Command Controller",
+  "level": "Advanced",
+  "category": "Automation",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Type commands to control an LED.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x LED with 220 ohm resistor"
+  ],
+  "wiring": [
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(8,OUTPUT);Serial.begin(9600);}\nvoid loop(){if(Serial.available()){String c=Serial.readStringUntil('\\n');c.trim();if(c==\"on\")digitalWrite(8,HIGH);else if(c==\"off\")digitalWrite(8,LOW);else Serial.println(\"Use on or off\");}}",
+  "testing": [
+   "Type on or off in Serial Monitor."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "ESP32 Wi-Fi Scanner",
+  "level": "Advanced",
+  "category": "Wi-Fi",
+  "boards": [
+   "ESP32"
+  ],
+  "time": "30-60 min",
+  "description": "List nearby networks and signal strength.",
+  "parts": [
+   "1 x ESP32 DevKit",
+   "USB cable, breadboard, jumper wires"
+  ],
+  "wiring": [
+   [
+    "ESP32 USB",
+    "Computer"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "WiFi (esp32 package)"
+  ],
+  "code": "#include <WiFi.h>\nvoid setup(){Serial.begin(115200);WiFi.mode(WIFI_STA);}\nvoid loop(){int n=WiFi.scanNetworks();for(int i=0;i<n;i++){Serial.print(WiFi.SSID(i));Serial.print(' ');Serial.println(WiFi.RSSI(i));}delay(10000);}",
+  "testing": [
+   "Networks appear every few seconds."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "ESP32 Hotspot Switch",
+  "level": "Advanced",
+  "category": "IoT",
+  "boards": [
+   "ESP32"
+  ],
+  "time": "30-60 min",
+  "description": "Control an LED from the ESP32's own Wi-Fi.",
+  "parts": [
+   "1 x ESP32 DevKit",
+   "USB cable, breadboard, jumper wires",
+   "1 x LED with 220 ohm resistor"
+  ],
+  "wiring": [
+   [
+    "GPIO16",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "WiFi, WebServer (esp32 package)"
+  ],
+  "code": "#include <WiFi.h>\n#include <WebServer.h>\nWebServer s(80);\nvoid page(){s.send(200,\"text/html\",\"<a href=/on>On</a> <a href=/off>Off</a>\");}\nvoid setup(){pinMode(16,OUTPUT);WiFi.softAP(\"ESP32-Lamp\",\"change-this-pass\");s.on(\"/\",page);s.on(\"/on\",[]{digitalWrite(16,HIGH);page();});s.on(\"/off\",[]{digitalWrite(16,LOW);page();});s.begin();}\nvoid loop(){s.handleClient();}",
+  "testing": [
+   "Join ESP32-Lamp and open 192.168.4.1."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ }
+]
