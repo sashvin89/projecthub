@@ -433,5 +433,61 @@
    "Unplug USB while wiring"
   ],
   "status": "AI generated"
+ },
+ {
+  "name": "Reaction Timer",
+  "level": "Intermediate",
+  "category": "Games",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Press when the LED lights and see your time.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x push button",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ],
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(2,INPUT_PULLUP);pinMode(8,OUTPUT);Serial.begin(9600);randomSeed(analogRead(A0));}\nvoid loop(){delay(random(2000,5000));digitalWrite(8,HIGH);unsigned long t=millis();while(digitalRead(2)==HIGH){}Serial.println(millis()-t);digitalWrite(8,LOW);}",
+  "testing": [
+   "Times in ms appear in Serial Monitor."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, LED direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
  }
 ]
