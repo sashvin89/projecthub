@@ -1,59 +1,5 @@
 [
  {
-  "name": "ESP32 Touch Lamp",
-  "level": "Intermediate",
-  "category": "ESP32",
-  "boards": [
-   "ESP32"
-  ],
-  "time": "30-60 min",
-  "description": "Touch a wire to light an LED.",
-  "parts": [
-   "1 x ESP32 DevKit",
-   "1 x LED with 220 ohm resistor",
-   "Jumper wires, breadboard, USB cable"
-  ],
-  "wiring": [
-   [
-    "GPIO4",
-    "Loose touch wire"
-   ],
-   [
-    "GPIO16",
-    "Resistor, LED"
-   ],
-   [
-    "LED short leg",
-    "GND"
-   ]
-  ],
-  "steps": [
-   "Unplug USB and place the parts",
-   "Connect the wires in the diagram",
-   "Check for shorts, then plug in",
-   "Upload the code and test"
-  ],
-  "install": [
-   "Install Arduino IDE (add the esp32 board package for ESP32)",
-   "Select board and port, then Upload"
-  ],
-  "libraries": [
-   "None needed"
-  ],
-  "code": "void setup(){pinMode(16,OUTPUT);Serial.begin(115200);}\nvoid loop(){int v=touchRead(4);Serial.println(v);digitalWrite(16,v<30);delay(100);}",
-  "testing": [
-   "Touch the wire. Adjust 30 from the readings."
-  ],
-  "troubleshooting": [
-   "Check pin numbers, LED direction and shared GND"
-  ],
-  "safety": [
-   "Low voltage only, never mains",
-   "Unplug USB while wiring"
-  ],
-  "status": "AI generated"
- },
- {
   "name": "ESP32 Light Dashboard",
   "level": "Advanced",
   "category": "IoT",
