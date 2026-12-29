@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Circuitforge</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><style>.feedback{margin-top:40px}.feedback form{display:grid;gap:8px;max-width:560px;justify-items:start}.feedback textarea{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.entry{border-bottom:1px solid var(--line);padding:12px 0}.entry p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body>
-<header><a href="#" class="logo">Circuitforge</a><nav><a href="#library">Projects</a><a href="#help">Help</a><a href="https://github.com/sashvin89/projecthub/issues/new?title=Request%3A%20">Request</a></nav></header>
+<header><a href="#" class="logo">Circuitforge</a><nav><a href="#library">Projects</a><a href="#requests">Request</a><a href="#help">Help</a></nav></header>
 <main id="home">
 <section class="hero"><h1>Wire it, upload it, watch it work.</h1><p>Arduino and ESP32 build guides with parts, wiring and code.</p>
 <input id="q" type="search" placeholder="Search by name, board, sensor or part" aria-label="Search projects"><a class="btn" href="#library">Explore projects</a><p id="stats"></p></section>
@@ -11,6 +11,11 @@
 <section id="library"><h2>Projects</h2>
 <div class="filters"><select id="board" aria-label="Board"></select><select id="level" aria-label="Difficulty"></select><select id="cat" aria-label="Category"></select><select id="mine" aria-label="Collection"><option value="">All projects</option><option value="fav">Favourites</option><option value="done">Completed</option><option value="recent">Recently viewed</option></select></div>
 <div id="grid" class="grid" aria-live="polite">Loading projects…</div></section>
+<section id="requests" class="feedback"><h2>Request a project</h2>
+<p>Choose a project from the publishing queue. GitHub will open so you can submit the request.</p>
+<form id="requestForm"><label for="requestProject">Available queued projects</label><select id="requestProject" name="project" required disabled><option value="">Loading projects...</option></select>
+<label for="requestDetails">Optional details</label><textarea id="requestDetails" name="details" rows="3" maxlength="1000" placeholder="Add a note for the maintainers"></textarea>
+<button class="btn" type="submit" disabled>Continue to GitHub</button></form><p id="requestStatus" aria-live="polite"></p></section>
 <section id="reviews" class="feedback"><h2>Reviews</h2>
 <form id="reviewForm"><select name="stars" aria-label="Rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select>
 <textarea name="text" rows="3" required maxlength="1000" placeholder="What did you think of Circuitforge?" aria-label="Your review"></textarea><button class="btn">Post review on GitHub</button></form>
@@ -20,5 +25,5 @@
 <div id="commentList" aria-live="polite">Loading comments…</div></section></main>
 <main id="detail" hidden></main>
 <footer id="help"><h2>About and help</h2><p>Circuitforge guides are AI generated until someone tests them on hardware. Check wiring before powering a board. To upload code, install the Arduino IDE, choose your board and port, then press Upload.</p></footer>
-<script src="app.js"></script><script src="build.js"></script><script src="fix.js"></script><script src="feedback.js"></script></body></html>
+<script src="app.js"></script><script src="build.js"></script><script src="fix.js"></script><script src="feedback.js"></script><script src="request.js"></script></body></html>
 <script data-goatcounter="https://sashvin89.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

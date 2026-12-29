@@ -1,30 +1,116 @@
-name: Add a project
+name: Publish project requests
+
 on:
-  schedule: [{cron: "0 4 * * *"}]
+  schedule:
+    - cron: "2-57/5 * * * *"
+    - cron: "0 4 * * *"
   workflow_dispatch:
-  issues: {types: [opened]}
-permissions: {contents: write, pages: write, issues: write}
-concurrency: add-project
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "style.css"
+      - "app.js"
+      - "build.js"
+      - "fix.js"
+      - "feedback.js"
+      - "request.js"
+      - "projects.json"
+      - "queue.json"
+      - "library.json"
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+# Open request issues are the durable queue. Runs are serialized, and every
+# scheduled sweep picks up any issue whose event run was delayed or replaced.
+concurrency:
+  group: project-publisher
+  cancel-in-progress: false
+  queue: max
+
 jobs:
-  add:
-    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Request:')
+  publish:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-        with: {ref: "${{ github.event.repository.default_branch }}"}
-      - run: python3 publish.py
-        if: github.event_name != 'issues'
-      - run: python3 publish.py
-        if: github.event_name == 'issues'
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Load all open issues
+        run: gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" | jq 'add' > "$RUNNER_TEMP/open-issues.json"
+
+      - name: Prepare project additions and request replies
         env:
-          REQUEST: ${{ github.event.issue.title }}
-      - run: |
-          git diff --quiet && exit 0
-          git config user.name bot
-          git config user.email bot@users.noreply.github.com
-          git commit -m "Add a project" projects.json queue.json && git push
-          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
-      - if: github.event_name == 'issues'
-        run: gh issue close ${{ github.event.issue.number }} --comment "$(cat reply.txt)"
+          AUTO_PUBLISH: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') }}
+        run: |
+          if [[ "$AUTO_PUBLISH" == "true" ]]; then
+            python3 publish.py --issues "$RUNNER_TEMP/open-issues.json" --results "$RUNNER_TEMP/request-results.json" --auto-publish
+          else
+            python3 publish.py --issues "$RUNNER_TEMP/open-issues.json" --results "$RUNNER_TEMP/request-results.json"
+          fi
+
+      - name: Commit and push project data
+        id: commit
+        shell: bash
+        run: |
+          if git diff --quiet -- projects.json queue.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- projects.json queue.json
+          git commit -m "Publish requested projects"
+          branch="${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${branch}"; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git fetch origin "$branch"
+            git rebase "origin/$branch"
+          done
+          echo "Could not push project data after three attempts." >&2
+          exit 1
+
+      # This runs only after the commit/push step succeeded. Its marker makes
+      # commenting idempotent if closing an issue needs to be retried later.
+      - name: Reply to and close processed requests
+        run: python3 publish.py --reply-results "$RUNNER_TEMP/request-results.json"
+
+      - name: Configure GitHub Pages
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
+        uses: actions/configure-pages@v5
+
+      - name: Prepare the static site artifact
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/projecthub-site"
+          cp index.html style.css app.js build.js fix.js feedback.js request.js projects.json queue.json library.json "$RUNNER_TEMP/projecthub-site/"
+
+      - name: Upload the static site
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/projecthub-site
+
+      - name: Deploy to GitHub Pages
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 600000
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
