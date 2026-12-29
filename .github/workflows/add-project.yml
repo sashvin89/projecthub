@@ -2,18 +2,29 @@ name: Add a project
 on:
   schedule: [{cron: "0 4 * * *"}]
   workflow_dispatch:
-permissions: {contents: write, pages: write}
+  issues: {types: [opened]}
+permissions: {contents: write, pages: write, issues: write}
+concurrency: add-project
 jobs:
   add:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Request:')
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: "${{ github.event.repository.default_branch }}"}
       - run: python3 publish.py
+        if: github.event_name != 'issues'
+      - run: python3 publish.py
+        if: github.event_name == 'issues'
+        env:
+          REQUEST: ${{ github.event.issue.title }}
       - run: |
+          git diff --quiet && exit 0
           git config user.name bot
           git config user.email bot@users.noreply.github.com
-          git diff --quiet && exit 0
-          git commit -am "Add a project" && git push
+          git commit -m "Add a project" projects.json queue.json && git push
           gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - if: github.event_name == 'issues'
+        run: gh issue close ${{ github.event.issue.number }} --comment "$(cat reply.txt)"
