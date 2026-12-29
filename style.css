@@ -16,3 +16,7 @@ small,footer{color:var(--mute)}pre{background:#050820;padding:14px;overflow:auto
 table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{body{background:#fff;color:#000}header,footer,.actions{display:none}pre{background:#fff;white-space:pre-wrap}}
+#build{margin:24px 0;padding:16px;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:14px;background:var(--card)}
+summary{cursor:pointer;font:700 1.4rem "Space Grotesk",system-ui}
+.picks{display:flex;flex-wrap:wrap;gap:8px}.picks label{border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.picks label:has(:checked){border-color:var(--cyan)}

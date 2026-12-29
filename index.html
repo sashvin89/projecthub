@@ -4,9 +4,13 @@
 <main id="home">
 <section class="hero"><h1>Wire it, upload it, watch it work.</h1><p>Arduino and ESP32 build guides with parts, wiring and code.</p>
 <input id="q" type="search" placeholder="Search by name, board, sensor or part" aria-label="Search projects"><a class="btn" href="#library">Explore projects</a><p id="stats"></p></section>
+<details id="build"><summary>What can I build?</summary>
+<p>Tick what you own. Jumper wires, breadboard and USB cable are assumed.</p>
+<h3>Boards</h3><div id="boards" class="picks"></div><h3>Parts</h3><div id="parts" class="picks"></div>
+<div id="results" aria-live="polite"></div></details>
 <section id="library"><h2>Projects</h2>
 <div class="filters"><select id="board" aria-label="Board"></select><select id="level" aria-label="Difficulty"></select><select id="cat" aria-label="Category"></select><select id="mine" aria-label="Collection"><option value="">All projects</option><option value="fav">Favourites</option><option value="done">Completed</option><option value="recent">Recently viewed</option></select></div>
 <div id="grid" class="grid" aria-live="polite">Loading projects…</div></section></main>
 <main id="detail" hidden></main>
 <footer id="help"><h2>About and help</h2><p>Circuitforge guides are AI generated until someone tests them on hardware. Check wiring before powering a board. To upload code, install the Arduino IDE, choose your board and port, then press Upload.</p></footer>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script src="build.js"></script></body></html>
