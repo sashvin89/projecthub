@@ -689,5 +689,244 @@
    "Unplug USB while wiring"
   ],
   "status": "AI generated"
+ },
+ {
+  "name": "Air Piano",
+  "level": "Beginner",
+  "category": "Sound",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Move your hand to change the note.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x HC-SR04 ultrasonic sensor",
+   "1 x passive buzzer",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "HC-SR04 VCC"
+   ],
+   [
+    "D10",
+    "TRIG"
+   ],
+   [
+    "D11",
+    "ECHO"
+   ],
+   [
+    "GND",
+    "HC-SR04 GND"
+   ],
+   [
+    "D9",
+    "Buzzer, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "long d(){digitalWrite(10,LOW);delayMicroseconds(2);digitalWrite(10,HIGH);delayMicroseconds(10);digitalWrite(10,LOW);long t=pulseIn(11,HIGH,30000);return t?t/58:999;}\nvoid setup(){pinMode(10,OUTPUT);pinMode(11,INPUT);}\nvoid loop(){long x=d();if(x<40)tone(9,250+x*25);else noTone(9);delay(60);}",
+  "testing": [
+   "The pitch changes with distance."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Parking Sensor",
+  "level": "Beginner",
+  "category": "Sensors",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Beeps faster as you get closer, like a car.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x HC-SR04 ultrasonic sensor",
+   "1 x passive buzzer",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "HC-SR04 VCC"
+   ],
+   [
+    "D10",
+    "TRIG"
+   ],
+   [
+    "D11",
+    "ECHO"
+   ],
+   [
+    "GND",
+    "HC-SR04 GND"
+   ],
+   [
+    "D9",
+    "Buzzer, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "long d(){digitalWrite(10,LOW);delayMicroseconds(2);digitalWrite(10,HIGH);delayMicroseconds(10);digitalWrite(10,LOW);long t=pulseIn(11,HIGH,30000);return t?t/58:999;}\nvoid setup(){pinMode(10,OUTPUT);pinMode(11,INPUT);}\nvoid loop(){long x=d();if(x<60){tone(9,1200,50);delay(60+x*8);}else delay(100);}",
+  "testing": [
+   "Beeps speed up as your hand approaches."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Motion Night Lamp",
+  "level": "Beginner",
+  "category": "Smart home",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "A lamp that turns on when you walk by.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x HC-SR501 PIR sensor",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "PIR VCC"
+   ],
+   [
+    "D3",
+    "PIR OUT"
+   ],
+   [
+    "GND",
+    "PIR GND"
+   ],
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(3,INPUT);pinMode(8,OUTPUT);}\nvoid loop(){if(digitalRead(3)){digitalWrite(8,HIGH);delay(10000);}digitalWrite(8,LOW);}",
+  "testing": [
+   "Wait a minute after power-on, then wave."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Scanner Lights",
+  "level": "Beginner",
+  "category": "LED",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Five LEDs sweep back and forth.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "5 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D3 to D7",
+    "One resistor and LED each"
+   ],
+   [
+    "LED short legs",
+    "GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){for(int p=3;p<8;p++)pinMode(p,OUTPUT);}\nvoid b(int p){digitalWrite(p,HIGH);delay(80);digitalWrite(p,LOW);}\nvoid loop(){for(int p=3;p<7;p++)b(p);for(int p=7;p>3;p--)b(p);}",
+  "testing": [
+   "The light runs both ways."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
  }
 ]

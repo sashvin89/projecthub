@@ -1013,5 +1013,350 @@
    "Unplug USB while wiring"
   ],
   "status": "AI generated"
+ },
+ {
+  "name": "Rain Alarm",
+  "level": "Beginner",
+  "category": "Sensors",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Beeps when the sensor gets wet.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x rain sensor module",
+   "1 x passive buzzer",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "Sensor VCC"
+   ],
+   [
+    "GND",
+    "Sensor GND"
+   ],
+   [
+    "A0",
+    "Sensor AO"
+   ],
+   [
+    "D9",
+    "Buzzer, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){Serial.begin(9600);}\nvoid loop(){int v=analogRead(A0);Serial.println(v);if(v<500)tone(9,900,200);delay(400);}",
+  "testing": [
+   "Add a drop of water to the sensor plate only; adjust 500 if needed."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Gas Leak Indicator",
+  "level": "Beginner",
+  "category": "Sensors",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "A learning demo that beeps when gas or smoke rises.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x MQ-2 gas sensor module",
+   "1 x passive buzzer",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "Sensor VCC"
+   ],
+   [
+    "GND",
+    "Sensor GND"
+   ],
+   [
+    "A0",
+    "Sensor AO"
+   ],
+   [
+    "D9",
+    "Buzzer, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){Serial.begin(9600);}\nvoid loop(){int v=analogRead(A0);Serial.println(v);if(v>400)tone(9,1500,300);delay(500);}",
+  "testing": [
+   "Warm up for a few minutes and watch the readings. This is not a safety device."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Metronome",
+  "level": "Beginner",
+  "category": "Sound",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "A steady click for music practice.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x 10k potentiometer",
+   "1 x passive buzzer",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "Knob side 1"
+   ],
+   [
+    "GND",
+    "Knob side 2"
+   ],
+   [
+    "A0",
+    "Knob middle"
+   ],
+   [
+    "D9",
+    "Buzzer, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){}\nvoid loop(){int bpm=map(analogRead(A0),0,1023,40,208);tone(9,1000,30);delay(60000/bpm);}",
+  "testing": [
+   "Turn the knob to change speed."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Two Player Buzzer",
+  "level": "Beginner",
+  "category": "Games",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "See who presses first in a quiz.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "2 x push button",
+   "2 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Player 1 button, GND"
+   ],
+   [
+    "D3",
+    "Player 2 button, GND"
+   ],
+   [
+    "D8",
+    "Resistor, LED 1, GND"
+   ],
+   [
+    "D9",
+    "Resistor, LED 2, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){pinMode(2,INPUT_PULLUP);pinMode(3,INPUT_PULLUP);pinMode(8,OUTPUT);pinMode(9,OUTPUT);}\nvoid win(int p){digitalWrite(p,HIGH);delay(3000);digitalWrite(p,LOW);}\nvoid loop(){if(!digitalRead(2))win(8);else if(!digitalRead(3))win(9);}",
+  "testing": [
+   "The first press lights its LED."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Visitor Counter",
+  "level": "Beginner",
+  "category": "Sensors",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Counts people passing a sensor.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x HC-SR04 ultrasonic sensor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "HC-SR04 VCC"
+   ],
+   [
+    "D10",
+    "TRIG"
+   ],
+   [
+    "D11",
+    "ECHO"
+   ],
+   [
+    "GND",
+    "HC-SR04 GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "long d(){digitalWrite(10,LOW);delayMicroseconds(2);digitalWrite(10,HIGH);delayMicroseconds(10);digitalWrite(10,LOW);long t=pulseIn(11,HIGH,30000);return t?t/58:999;}\nint n=0;bool was=false;\nvoid setup(){pinMode(10,OUTPUT);pinMode(11,INPUT);Serial.begin(9600);}\nvoid loop(){bool now=d()<30;if(now&&!was)Serial.println(++n);was=now;delay(200);}",
+  "testing": [
+   "Open Serial Monitor at 9600 and pass your hand."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "ESP32 Phone Reaction Game",
+  "level": "Intermediate",
+  "category": "Wi-Fi",
+  "boards": [
+   "ESP32"
+  ],
+  "time": "30-60 min",
+  "description": "Tap your phone when the LED lights.",
+  "parts": [
+   "1 x ESP32 DevKit",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "GPIO23",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "#include <WiFi.h>\n#include <WebServer.h>\nWebServer s(80);unsigned long t=0;\nvoid page(String m){s.send(200,\"text/html\",\"<meta name=viewport content=width=device-width><h2>\"+m+\"</h2><p><a href=/go>Start</a><p><a href=/hit style=font-size:60px>TAP</a>\");}\nvoid setup(){pinMode(23,OUTPUT);WiFi.softAP(\"Circuitforge\",\"maker1234\");s.on(\"/\",[](){page(\"Press Start\");});s.on(\"/go\",[](){delay(random(1000,4000));digitalWrite(23,HIGH);t=millis();page(\"Tap now\");});s.on(\"/hit\",[](){String m=t?String(millis()-t)+\" ms\":\"Press Start first\";t=0;digitalWrite(23,LOW);page(m);});s.begin();}\nvoid loop(){s.handleClient();}",
+  "testing": [
+   "Join Circuitforge (maker1234) and open 192.168.4.1. Time includes Wi-Fi delay."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
  }
 ]
