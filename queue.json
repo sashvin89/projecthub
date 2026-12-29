@@ -546,51 +546,6 @@
   "status": "AI generated"
  },
  {
-  "name": "ESP32 Wi-Fi Scanner",
-  "level": "Advanced",
-  "category": "Wi-Fi",
-  "boards": [
-   "ESP32"
-  ],
-  "time": "30-60 min",
-  "description": "List nearby networks and signal strength.",
-  "parts": [
-   "1 x ESP32 DevKit",
-   "USB cable, breadboard, jumper wires"
-  ],
-  "wiring": [
-   [
-    "ESP32 USB",
-    "Computer"
-   ]
-  ],
-  "steps": [
-   "Unplug USB and place the parts",
-   "Wire as in the diagram",
-   "Check for shorts, then plug in",
-   "Upload and test"
-  ],
-  "install": [
-   "Install Arduino IDE (plus the esp32 board package for ESP32)",
-   "Select board and port, then Upload"
-  ],
-  "libraries": [
-   "WiFi (esp32 package)"
-  ],
-  "code": "#include <WiFi.h>\nvoid setup(){Serial.begin(115200);WiFi.mode(WIFI_STA);}\nvoid loop(){int n=WiFi.scanNetworks();for(int i=0;i<n;i++){Serial.print(WiFi.SSID(i));Serial.print(' ');Serial.println(WiFi.RSSI(i));}delay(10000);}",
-  "testing": [
-   "Networks appear every few seconds."
-  ],
-  "troubleshooting": [
-   "Check pin numbers, part direction and shared GND"
-  ],
-  "safety": [
-   "Low voltage only, never mains",
-   "Unplug USB while wiring"
-  ],
-  "status": "AI generated"
- },
- {
   "name": "ESP32 Hotspot Switch",
   "level": "Advanced",
   "category": "IoT",
