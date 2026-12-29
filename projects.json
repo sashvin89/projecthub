@@ -549,5 +549,145 @@
    "Unplug USB while wiring"
   ],
   "status": "AI generated"
+ },
+ {
+  "name": "Police Siren",
+  "level": "Beginner",
+  "category": "Sound",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "A rising and falling siren sound.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x passive buzzer",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D9",
+    "Buzzer, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){}\nvoid loop(){for(int f=600;f<1400;f+=10){tone(9,f);delay(8);}for(int f=1400;f>600;f-=10){tone(9,f);delay(8);}}",
+  "testing": [
+   "You hear a siren."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Morse SOS Beacon",
+  "level": "Beginner",
+  "category": "LED",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Flashes SOS in Morse code.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void f(int t){digitalWrite(8,HIGH);delay(t);digitalWrite(8,LOW);delay(200);}\nvoid setup(){pinMode(8,OUTPUT);}\nvoid loop(){for(int i=0;i<3;i++)f(200);for(int i=0;i<3;i++)f(600);for(int i=0;i<3;i++)f(200);delay(1500);}",
+  "testing": [
+   "Three short, three long, three short."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "ESP32 Party Hotspot",
+  "level": "Intermediate",
+  "category": "Wi-Fi",
+  "boards": [
+   "ESP32"
+  ],
+  "time": "30-60 min",
+  "description": "Control an LED from your phone without a router.",
+  "parts": [
+   "1 x ESP32 DevKit",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "GPIO23",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "#include <WiFi.h>\n#include <WebServer.h>\nWebServer s(80);\nbool on=false;\nvoid page(){s.send(200,\"text/html\",\"<a href=/t style=font-size:48px>Toggle light</a>\");}\nvoid setup(){pinMode(23,OUTPUT);WiFi.softAP(\"Circuitforge\",\"maker1234\");s.on(\"/\",page);s.on(\"/t\",[](){on=!on;digitalWrite(23,on);page();});s.begin();}\nvoid loop(){s.handleClient();}",
+  "testing": [
+   "Join Circuitforge (password maker1234), open 192.168.4.1."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
  }
 ]

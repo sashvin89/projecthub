@@ -689,5 +689,329 @@
    "Unplug USB while wiring"
   ],
   "status": "AI generated"
+ },
+ {
+  "name": "Radar Style Sweep",
+  "level": "Intermediate",
+  "category": "Servo automation",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "A servo sweeps like a radar arm.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x SG90 servo",
+   "1 x 5 V 1 A supply",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D9",
+    "Servo orange"
+   ],
+   [
+    "Supply 5V",
+    "Servo red"
+   ],
+   [
+    "Supply GND",
+    "Servo brown and board GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "#include <Servo.h>\nServo s;\nvoid setup(){s.attach(9);}\nvoid loop(){for(int a=0;a<=180;a++){s.write(a);delay(15);}for(int a=180;a>=0;a--){s.write(a);delay(15);}}",
+  "testing": [
+   "The arm sweeps both ways."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Secret Knock Button",
+  "level": "Intermediate",
+  "category": "Security",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Press three times quickly to light the LED.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x push button",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button, GND"
+   ],
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "int n=0;unsigned long t=0;\nvoid setup(){pinMode(2,INPUT_PULLUP);pinMode(8,OUTPUT);}\nvoid loop(){if(millis()-t>1000)n=0;if(!digitalRead(2)){n++;t=millis();delay(50);while(!digitalRead(2));delay(50);}if(n==3){digitalWrite(8,HIGH);delay(3000);digitalWrite(8,LOW);n=0;}}",
+  "testing": [
+   "Three quick presses light the LED."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Candle Flicker",
+  "level": "Beginner",
+  "category": "LED",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "An LED that flickers like a candle.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x LED with 220 ohm resistor",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D9",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){}\nvoid loop(){analogWrite(9,random(40,255));delay(random(30,120));}",
+  "testing": [
+   "The light flickers."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Clap-Free Music Box",
+  "level": "Beginner",
+  "category": "Sound",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Plays a short tune again and again.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x passive buzzer",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D9",
+    "Buzzer, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "int m[]={523,659,784,1047,784,659};\nvoid setup(){}\nvoid loop(){for(int i=0;i<6;i++){tone(9,m[i],250);delay(300);}delay(1500);}",
+  "testing": [
+   "The tune repeats."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Darkness Siren",
+  "level": "Beginner",
+  "category": "Sensors",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Sounds an alarm when the room gets dark.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x LDR",
+   "1 x 10k resistor",
+   "1 x passive buzzer",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "LDR leg 1"
+   ],
+   [
+    "LDR leg 2",
+    "A0"
+   ],
+   [
+    "A0",
+    "10k resistor to GND"
+   ],
+   [
+    "D9",
+    "Buzzer, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "void setup(){}\nvoid loop(){if(analogRead(A0)<400)tone(9,1000);else noTone(9);delay(100);}",
+  "testing": [
+   "Cover the LDR; adjust 400 if needed."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
+ },
+ {
+  "name": "Parking Barrier",
+  "level": "Intermediate",
+  "category": "Servo automation",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "Press a button to raise a barrier.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "1 x push button",
+   "1 x SG90 servo",
+   "1 x 5 V 1 A supply",
+   "Jumper wires, breadboard, USB cable"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button, GND"
+   ],
+   [
+    "D9",
+    "Servo orange"
+   ],
+   [
+    "Supply 5V",
+    "Servo red"
+   ],
+   [
+    "Supply GND",
+    "Servo brown and board GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Connect the wires in the diagram",
+   "Check for shorts, then plug in",
+   "Upload the code and test"
+  ],
+  "install": [
+   "Install Arduino IDE (add the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "#include <Servo.h>\nServo s;\nvoid setup(){pinMode(2,INPUT_PULLUP);s.attach(9);s.write(0);}\nvoid loop(){if(!digitalRead(2)){s.write(90);delay(3000);s.write(0);}}",
+  "testing": [
+   "The arm lifts for three seconds."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
  }
 ]
