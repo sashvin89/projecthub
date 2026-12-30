@@ -1147,5 +1147,62 @@
    "Unplug USB while wiring"
   ],
   "status": "AI generated"
+ },
+ {
+  "name": "Flickering Firefly LED",
+  "description": "A simple LED project that blinks an LED at varying intervals to mimic a firefly",
+  "level": "Beginner",
+  "category": "LED Projects",
+  "boards": [
+   "Arduino UNO"
+  ],
+  "time": "30 minutes",
+  "working_principle": "The Arduino UNO board is programmed to turn an LED on and off at random intervals between 100 and 1000 milliseconds, creating a flickering effect. The LED is connected to a digital pin on the Arduino board, and the program uses the delay() function to control the timing of the LED's on and off states.",
+  "parts": [
+   "1 x Arduino UNO with USB cable",
+   "1 x 5mm red LED",
+   "1 x 220 ohm resistor",
+   "1 x breadboard",
+   "2 x jumper wires"
+  ],
+  "wiring": [
+   [
+    "Arduino UNO digital pin 13",
+    "LED anode"
+   ],
+   [
+    "LED cathode",
+    "220 ohm resistor"
+   ],
+   [
+    "220 ohm resistor",
+    "Arduino UNO GND"
+   ]
+  ],
+  "steps": [
+   "Connect the LED anode to Arduino UNO digital pin 13",
+   "Connect the LED cathode to one end of the 220 ohm resistor",
+   "Connect the other end of the 220 ohm resistor to Arduino UNO GND",
+   "Upload the code to the Arduino board"
+  ],
+  "install": [
+   "Open the Arduino IDE and select the Arduino UNO board from the Tools menu",
+   "Select the correct serial port from the Tools menu"
+  ],
+  "libraries": [],
+  "code": "const int ledPin = 13;\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\nvoid loop() {\n  int interval = random(100, 1000);\n  digitalWrite(ledPin, HIGH);\n  delay(interval);\n  digitalWrite(ledPin, LOW);\n  delay(interval);\n}",
+  "testing": [
+   "The LED should blink at varying intervals"
+  ],
+  "troubleshooting": [
+   "If the LED does not blink, check that the wiring is correct and the code is uploaded correctly",
+   "If the LED is too bright, try increasing the value of the resistor"
+  ],
+  "safety": [
+   "Use low-voltage DC only; never connect this project to mains electricity.",
+   "Disconnect USB or other power before wiring."
+  ],
+  "generation_id": "16d8de23-95dd-41d8-b20e-6644471e828e",
+  "status": "AI generated - not hardware tested"
  }
 ]
