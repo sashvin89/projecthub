@@ -24,6 +24,7 @@ function show(p){
  $('#detail').innerHTML=`<a href="#library">Back to projects</a><h1>${esc(p.name)}</h1><p>${esc(p.description)}</p>
  <p><small>${esc(p.level)}. ${esc(p.boards.join(', '))}. ${esc(p.time)}. Status: ${esc(p.status)}</small></p>
  <div class="actions"><button data-t="fav" aria-pressed="${store.fav.includes(p.id)}">Save favourite</button><button data-t="done" aria-pressed="${store.done.includes(p.id)}">Mark completed</button><button id="print">Print instructions</button>${code?'<button id="copy">Copy code</button><button id="dl">Download code</button>':''}</div>
+ ${p.working_principle?`<h2>Working principle</h2><p>${esc(p.working_principle)}</p>`:''}
  ${section('Components (quantity and specification)',p.parts)}
  ${p.wiring?`<h2>Wiring diagram</h2><table><tr><th>From</th><th></th><th>To</th></tr>${p.wiring.map(([a,b])=>`<tr><td>${esc(a)}</td><td style="color:var(--orange)">━━━</td><td>${esc(b)}</td></tr>`).join('')}</table>`:''}
  ${section('Libraries',p.libraries)}${section('Installation',p.install)}

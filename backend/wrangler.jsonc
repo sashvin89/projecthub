@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "projecthub-ai-backend",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "projecthub-requests",
+      "database_id": "5b6be987-4fda-43c2-b397-e2730a92e31d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "GENERATION_QUEUE",
+        "queue": "projecthub-generation"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "projecthub-generation",
+        "max_batch_size": 1,
+        "max_batch_timeout": 5,
+        "max_retries": 8,
+        "max_concurrency": 1
+      }
+    ]
+  },
+  "vars": {
+    "GITHUB_OWNER": "sashvin89",
+    "GITHUB_REPO": "projecthub",
+    "GITHUB_BRANCH": "main",
+    "ALLOWED_ORIGINS": "https://sashvin89.github.io,http://localhost:5500,http://127.0.0.1:5500",
+    "SITE_PROJECTS_URL": "https://sashvin89.github.io/projecthub/projects.json",
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  },
+  "triggers": {
+    "crons": ["17 3 * * *"]
+  }
+}

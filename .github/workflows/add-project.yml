@@ -15,6 +15,7 @@ on:
       - "fix.js"
       - "feedback.js"
       - "request.js"
+      - "backend-config.js"
       - "projects.json"
       - "queue.json"
       - "library.json"
@@ -96,7 +97,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/projecthub-site"
-          cp index.html style.css app.js build.js fix.js feedback.js request.js projects.json queue.json library.json "$RUNNER_TEMP/projecthub-site/"
+          cp index.html style.css app.js build.js fix.js feedback.js request.js backend-config.js projects.json queue.json library.json "$RUNNER_TEMP/projecthub-site/"
 
       - name: Upload the static site
         if: steps.commit.outputs.changed == 'true' || github.event_name == 'push'

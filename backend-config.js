@@ -1,0 +1,1 @@
+window.PROJECTHUB_API_BASE = 'https://projecthub-ai-backend.sashvinakash89.workers.dev';

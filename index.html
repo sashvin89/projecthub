@@ -12,10 +12,23 @@
 <div class="filters"><select id="board" aria-label="Board"></select><select id="level" aria-label="Difficulty"></select><select id="cat" aria-label="Category"></select><select id="mine" aria-label="Collection"><option value="">All projects</option><option value="fav">Favourites</option><option value="done">Completed</option><option value="recent">Recently viewed</option></select></div>
 <div id="grid" class="grid" aria-live="polite">Loading projects…</div></section>
 <section id="requests" class="feedback"><h2>Request a project</h2>
-<p>Choose a project from the publishing queue. GitHub will open so you can submit the request.</p>
-<form id="requestForm"><label for="requestProject">Available queued projects</label><select id="requestProject" name="project" required disabled><option value="">Loading projects...</option></select>
-<label for="requestDetails">Optional details</label><textarea id="requestDetails" name="details" rows="3" maxlength="1000" placeholder="Add a note for the maintainers"></textarea>
-<button class="btn" type="submit" disabled>Continue to GitHub</button></form><p id="requestStatus" aria-live="polite"></p></section>
+<p>Describe a new Arduino, ESP32, electronics or IoT build and ProjectHub will generate and check a guide.</p>
+<form id="aiRequestForm">
+  <label for="aiDescription">Project name or description</label>
+  <textarea
+    id="aiDescription"
+    name="description"
+    rows="4"
+    required
+    minlength="3"
+    maxlength="1000"
+    placeholder="Example: Smart dustbin, or describe what you want your project to do..."
+  ></textarea>
+  <button class="btn" type="submit" disabled>Generate my project</button>
+</form>
+<div id="aiRequestStatus" aria-live="polite"></div>
+
+</section>
 <section id="reviews" class="feedback"><h2>Reviews</h2>
 <form id="reviewForm"><select name="stars" aria-label="Rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select>
 <textarea name="text" rows="3" required maxlength="1000" placeholder="What did you think of Circuitforge?" aria-label="Your review"></textarea><button class="btn">Post review on GitHub</button></form>
@@ -25,5 +38,5 @@
 <div id="commentList" aria-live="polite">Loading comments…</div></section></main>
 <main id="detail" hidden></main>
 <footer id="help"><h2>About and help</h2><p>Circuitforge guides are AI generated until someone tests them on hardware. Check wiring before powering a board. To upload code, install the Arduino IDE, choose your board and port, then press Upload.</p></footer>
-<script src="app.js"></script><script src="build.js"></script><script src="fix.js"></script><script src="feedback.js"></script><script src="request.js"></script></body></html>
+<script src="app.js"></script><script src="build.js"></script><script src="fix.js"></script><script src="feedback.js"></script><script src="backend-config.js"></script><script src="request.js"></script></body></html>
 <script data-goatcounter="https://sashvin89.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
