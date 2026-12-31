@@ -1204,5 +1204,61 @@
   ],
   "generation_id": "16d8de23-95dd-41d8-b20e-6644471e828e",
   "status": "AI generated - not hardware tested"
+ },
+ {
+  "name": "Toggle Lamp",
+  "level": "Beginner",
+  "category": "LED",
+  "boards": [
+   "Arduino UNO",
+   "Arduino Nano"
+  ],
+  "time": "30-60 min",
+  "description": "One press turns the LED on, the next off.",
+  "parts": [
+   "1 x Arduino UNO or Nano",
+   "USB cable, breadboard, jumper wires",
+   "1 x push button",
+   "1 x LED with 220 ohm resistor"
+  ],
+  "wiring": [
+   [
+    "D2",
+    "Button"
+   ],
+   [
+    "Button diagonal leg",
+    "GND"
+   ],
+   [
+    "D8",
+    "Resistor, LED, GND"
+   ]
+  ],
+  "steps": [
+   "Unplug USB and place the parts",
+   "Wire as in the diagram",
+   "Check for shorts, then plug in",
+   "Upload and test"
+  ],
+  "install": [
+   "Install Arduino IDE (plus the esp32 board package for ESP32)",
+   "Select board and port, then Upload"
+  ],
+  "libraries": [
+   "None needed"
+  ],
+  "code": "bool on,last=HIGH;\nvoid setup(){pinMode(2,INPUT_PULLUP);pinMode(8,OUTPUT);}\nvoid loop(){bool n=digitalRead(2);if(last&&!n){on=!on;digitalWrite(8,on);}last=n;delay(30);}",
+  "testing": [
+   "Each press toggles the light."
+  ],
+  "troubleshooting": [
+   "Check pin numbers, part direction and shared GND"
+  ],
+  "safety": [
+   "Low voltage only, never mains",
+   "Unplug USB while wiring"
+  ],
+  "status": "AI generated"
  }
 ]
