@@ -1260,5 +1260,64 @@
    "Unplug USB while wiring"
   ],
   "status": "AI generated"
+ },
+ {
+  "name": "Fading LED",
+  "description": "A simple Arduino Uno project that fades an LED in and out using PWM.",
+  "level": "Beginner",
+  "category": "Lighting",
+  "boards": [
+   "Arduino UNO"
+  ],
+  "time": "30 minutes",
+  "working_principle": "The Arduino Uno uses PWM to gradually increase and decrease the voltage to the LED, creating a fading effect. The LED is connected to a digital pin with PWM capability, and a current-limiting resistor is used to prevent damage to the LED.",
+  "parts": [
+   "1 x Arduino UNO with USB cable",
+   "1 x LED (5mm, any color)",
+   "1 x resistor (220 ohm, 1/4 watt)"
+  ],
+  "wiring": [
+   [
+    "5V",
+    "resistor"
+   ],
+   [
+    "resistor",
+    "LED anode"
+   ],
+   [
+    "LED cathode",
+    "GND"
+   ],
+   [
+    "Arduino pin 9",
+    "resistor"
+   ]
+  ],
+  "steps": [
+   "Connect the LED anode to one end of the resistor.",
+   "Connect the other end of the resistor to Arduino pin 9.",
+   "Connect the LED cathode to GND.",
+   "Upload the code to the Arduino Uno."
+  ],
+  "install": [
+   "Install the Arduino IDE and select the Arduino Uno board under Tools > Board.",
+   "Select the correct serial port under Tools > Port."
+  ],
+  "libraries": [],
+  "code": "const int ledPin = 9;\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\nvoid loop() {\n  for (int brightness = 0; brightness <= 255; brightness++) {\n    analogWrite(ledPin, brightness);\n    delay(10);\n  }\n  for (int brightness = 255; brightness >= 0; brightness--) {\n    analogWrite(ledPin, brightness);\n    delay(10);\n  }\n}",
+  "testing": [
+   "The LED should fade in and out repeatedly."
+  ],
+  "troubleshooting": [
+   "If the LED does not turn on, check the wiring and ensure the resistor is not damaged.",
+   "If the LED is too dim, try increasing the value of the resistor or using a higher voltage."
+  ],
+  "safety": [
+   "Use low-voltage DC only; never connect this project to mains electricity.",
+   "Disconnect USB or other power before wiring."
+  ],
+  "generation_id": "c45321f0-173e-4c4c-9ab6-5fda266de575",
+  "status": "AI generated - not hardware tested"
  }
 ]
